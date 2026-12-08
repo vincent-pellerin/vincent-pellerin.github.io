@@ -6,112 +6,41 @@ date = "2026-10-12"
 lastmod = "2026-10-12"
 +++
 
-Les projets sont classés par maturité : ce qui tourne en production ou a été
-livré à un client, ce qui reste expérimental, et ce qui est en pause ou arrêté.
-Une réalisation ne signifie pas qu'un service est encore actif aujourd'hui.
+## Ce que j'ai construit
 
-## Production et réalisations client
-
-### Plateforme de veille emploi (job_scraping)
-
-- **Finalité** : acquérir et consolider les offres tech pour l'analyse de marché
-- **Contribution** : conception et exploitation d'une plateforme à 14 sources,
-  ingestion dlt, transformation dbt, stockage BigQuery sur GCP, orchestration Airflow
-- **État** : en production, accès public
-- **Lien** : [jobs.vpdata.fr](https://jobs.vpdata.fr/)
-- **Limite** : dépendance au cloud GCP et à des APIs externes de scoring, pas
-  souverain de bout en bout
-- **Technologies** : Python, dlt, dbt, BigQuery, GCP, Airflow, DuckDB
-
-### Agrégateur immobilier - Immo-Stras
-
-- **Finalité** : suivre les annonces immobilières à Strasbourg
-- **Contribution** : scraping LeBonCoin avec filtrage géographique, dashboard
-  FastAPI, déduplication exacte et floue, déploiement Docker et Traefik
-- **État** : réalisation ; accès authentifié, pas une démonstration publique
-- **Technologies** : Python, FastAPI, SQLAlchemy, Docker, Traefik
+Chaque travail est decrit avec ses decisions techniques et son perimetre : ce que le
+systeme couvre, et ou il s'arrete. Les projets secondaires sont en fin de page.
 
 ### Mission client - Les Bredelers (2025)
 
-- **Finalité** : structurer la donnée marketing du groupe pour piloter sa
-  présence en ligne
-- **Contribution** : ingestion YouTube Analytics et Meta Graph API vers BigQuery,
-  313 modèles dbt en architecture en couches, quatre workflows CI, cinq versions
-  de pipeline livrées
-- **État** : en production chez le client, mission facturée
-- **Technologies** : Python, dlt, dbt, BigQuery, YouTube Analytics API, Meta Graph API
+**Contexte et contrainte.** Un groupe de musique professionnel suivait sa presence en ligne dans des tableurs alimentes a la main, avec des donnees dispersees entre YouTube et Meta. Le besoin n'etait pas un tableau de bord de plus : il fallait une source unique, rechargeable, dont les chiffres tiennent d'un mois sur l'autre.
 
-### Web analytics - OTM Festival (2025)
+**Ce qui a ete construit.** Ingestion des API YouTube Analytics et Meta Graph avec dlt, chargement dans BigQuery, transformation en 313 modeles dbt organises en couches, quatre workflows CI, cinq versions de pipeline livrees au fil des demandes.
 
-- **Finalité** : mesurer l'audience et les ventes du festival
-- **Contribution** : déploiement de Matomo en on-premise, suivi des visites,
-  gestion du consentement RGPD, analyse des ventes
-- **État** : réalisation
-- **Technologies** : Matomo, Docker, VPS, RGPD
+**Deux decisions assumees.** Les controles sont places avant l'ecriture, pas apres : un chargement qui ne passe pas ses tests ne remplace pas la partition precedente. Et le modele reste lisible par le client : une couche intermediaire nommee en langage metier plutot qu'en langage d'entrepot.
 
-## Études indépendantes
+**Ce que ca a produit.** Le client decide de sa programmation et de ses contenus a partir d'une source unique, sans recomposer ses chiffres a la main.
 
-### Étude - professionnels du spectacle vivant (2025)
+**Perimetre.** Le systeme couvre la chaine marketing du groupe, de la collecte d'API a la restitution. Il s'arrete a la porte des systemes de gestion : pas d'ERP, pas de CRM, pas de donnee soumise a contrainte reglementaire.
 
-- **Finalité** : lire l'effet du COVID sur le secteur du spectacle vivant
-- **Contribution** : nettoyage et analyse de données (BigQuery, SQL, Google
-  Sheets), segmentation, visualisations (Datawrapper)
-- **État** : étude indépendante
-- **Technologies** : BigQuery, SQL, Google Sheets, Datawrapper
+### Plateforme de veille emploi - jobs.vpdata.fr
 
-## Prototypes et travaux expérimentaux
+**Contexte et contrainte.** Suivre le marche de l'emploi data et IA suppose d'agreger des plateformes qui n'ont ni les memes formats, ni les memes doublons, ni les memes regles.
 
-### RAG local - chemin documentaire (POC)
+**Ce qui a ete construit.** Collecte quotidienne sur 14 plateformes, ingestion dlt, 225 modeles dbt en architecture medallion, stockage BigQuery et DuckDB, tableau de bord public, et un serveur MCP qui expose les donnees a des agents.
 
-- **Finalité** : interroger un corpus documentaire local
-- **Contribution** : chaîne Ollama, LlamaIndex, FAISS et SQLite ; le projet global
-  prévoit aussi des options cloud
-- **État** : prototype, pas en production
-- **Technologies** : Ollama, LlamaIndex, FAISS, SQLite, Python
+**Deux decisions assumees.** Le dedoublonnage est traite comme un sujet de qualite, pas de volume : une offre compte une fois, meme publiee sur plusieurs plateformes. Et le systeme est expose aux agents plutot que de leur imposer un schema proprietaire : la meme donnee, avec un contrat d'acces explicite.
 
-### Benchmarks d'agents
+**Ce que ca a produit.** Une plateforme consultable publiquement, qui sert aussi de socle d'analyse interne.
 
-- **Finalité** : comparer le comportement de délégation d'agents LLM
-- **Contribution** : protocoles expérimentaux et résultats empiriques
-- **État** : travaux expérimentaux
-- **Technologies** : Python, APIs LLM, protocoles de test
+**Perimetre.** La chaine s'appuie sur GCP et sur des API externes de scoring. La souverainete de bout en bout n'est pas au rendez-vous, et c'est ecrit ici.
 
-### Base de connaissance Obsidian (obsidian-wiki)
+## Autres realisations
 
-- **Finalité** : transformer un corpus documentaire en base consultable
-- **Contribution** : génération de fiches, recherche hybride texte et vectorielle,
-  embeddings sur GPU local
-- **État** : réalisation
-- **Technologies** : Python, API LLM, recherche hybride, Obsidian
-
-### Second Brain Workflow
-
-- **Finalité** : transformer des sources hétérogènes en notes structurées
-- **Contribution** : pipeline multi-sources (vidéos, articles) vers Obsidian,
-  résumés par LLM, interface Telegram, déploiement VPS avec suivi d'état
-- **État** : réalisation
-- **Technologies** : Python, API LLM, yt-dlp, Telegram Bot API, Obsidian
-
-### Analyse de marché automobile (Tesla)
-
-- **Finalité** : suivre les prix et l'état des véhicules d'occasion
-- **Contribution** : acquisition de données, déduplication, commandes CLI de suivi
-- **État** : réalisation
-- **Technologies** : Python, DuckDB, Pydantic, Typer
-
-## Projets en pause ou arrêtés
-
-### Cognitive Framework - expérimentation S1/S2 (en pause)
-
-- **Finalité** : explorer une architecture d'agents inspirée des systèmes 1 et 2
-- **Contribution** : mémoire SQLite/FTS5, serveur MCP, profils d'agents
-- **État** : en pause depuis plusieurs mois
-- **Technologies** : Python, SQLite, MCP, LLM
-
-### Deep Research - agent LangGraph (arrêté)
-
-- **Finalité** : produire des rapports de recherche vérifiés
-- **Contribution** : graphe LangGraph, validation humaine, checkpoints, contrôle
-  de budget
-- **État** : arrêté
-- **Technologies** : LangGraph, LangChain, Python
+- **Immo Strasbourg** : collecte d'annonces immobilieres, deduplication floue, tableau de bord et alerte quotidienne, deploiement conteneurise. Acces restreint, ce n'est pas une demonstration publique.
+- **Collecte de donnees web - OTM Festival (2025)** : mise en place d'un systeme de mesure qui repond a trois questions du client : qui sont nos visiteurs, d'ou viennent-ils, et le trafic augmente-t-il avec les campagnes. Matomo heberge sur le VPS, consentement RGPD, analyse des ventes.
+- **Framework agentique** : architecture a deux systemes et meta-supervision, memoire episodique, serveur MCP, 1 253 tests, distribution en une commande.
+- **Orchestration documentaire** : 43 000 fichiers indexes et 37 000 fiches, fournisseurs multiples, recherche lexicale et vectorielle, traitement par lots.
+- **Workflow IA de bout en bout** : collecte, resume par modele, validation humaine, notifications, deploiement sur serveur.
+- **Collecte automobile** : acquisition et transformation, 237 tests, interface en ligne de commande, integration continue.
+- **RAG local** : chaine documentaire locale avec garde-fous anti-hallucination.

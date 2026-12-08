@@ -6,110 +6,41 @@ date = "2026-10-12"
 lastmod = "2026-10-12"
 +++
 
-Projects are grouped by maturity : what runs in production or was delivered to
-a client, what is still experimental, and what is paused or stopped. A delivery
-does not mean a service is still active today.
+## What I built
 
-## Production and client work
-
-### Job market platform (job_scraping)
-
-- **Purpose** : acquire and consolidate tech job listings for market analysis
-- **Contribution** : designed and operated a platform with 14 sources, dlt
-  ingestion, dbt transformation, BigQuery storage on GCP, Airflow orchestration
-- **Status** : in production, public access
-- **Link** : [jobs.vpdata.fr](https://jobs.vpdata.fr/)
-- **Limit** : depends on GCP cloud and external scoring APIs, not end-to-end
-  sovereign
-- **Technologies** : Python, dlt, dbt, BigQuery, GCP, Airflow, DuckDB
-
-### Real estate aggregator - Immo-Stras
-
-- **Purpose** : track real estate listings in Strasbourg
-- **Contribution** : LeBonCoin scraping with geographic filtering, FastAPI
-  dashboard, exact and fuzzy deduplication, Docker and Traefik deployment
-- **Status** : delivered ; authenticated access, not a public demo
-- **Technologies** : Python, FastAPI, SQLAlchemy, Docker, Traefik
+Each project is described with its technical decisions and its scope: what the
+system covers, and where it stops. Secondary projects are listed at the end.
 
 ### Client mission - Les Bredelers (2025)
 
-- **Purpose** : structure the band's marketing data to steer its online presence
-- **Contribution** : YouTube Analytics and Meta Graph API ingestion to BigQuery,
-  313 dbt models in layered architecture, four CI workflows, five pipeline
-  versions delivered
-- **Status** : in production at the client, paid engagement
-- **Technologies** : Python, dlt, dbt, BigQuery, YouTube Analytics API, Meta Graph API
+**Context and constraint.** A professional music group tracked its online presence in hand-maintained spreadsheets, with data split between YouTube and Meta. The need was not another dashboard: it was a single, reloadable source whose figures hold from one month to the next.
 
-### Web analytics - OTM Festival (2025)
+**What was built.** Ingestion of the YouTube Analytics and Meta Graph APIs with dlt, loading into BigQuery, transformation into 313 dbt models organised in layers, four CI workflows, five pipeline versions delivered as requests came.
 
-- **Purpose** : measure the festival's audience and ticket sales
-- **Contribution** : on-premise Matomo deployment, visit tracking, GDPR consent
-  management, sales analysis
-- **Status** : delivered
-- **Technologies** : Matomo, Docker, VPS, GDPR
+**Two decisions.** Checks run before the write, not after: a load that fails its tests does not replace the previous partition. And the model stays readable by the client: an intermediate layer named in business language rather than warehouse language.
 
-## Independent studies
+**What it produced.** The client decides its programming and content from a single source, without rebuilding its figures by hand.
 
-### Study - performing arts professionals (2025)
+**Scope.** The system covers the group's marketing chain, from API collection to reporting. It stops at the door of business systems: no ERP, no CRM, no data under regulatory constraint.
 
-- **Purpose** : read the effect of COVID on the live performance sector
-- **Contribution** : data cleaning and analysis (BigQuery, SQL, Google Sheets),
-  segmentation, visualisations (Datawrapper)
-- **Status** : independent study
-- **Technologies** : BigQuery, SQL, Google Sheets, Datawrapper
+### Job market platform - jobs.vpdata.fr
 
-## Prototypes and experimental work
+**Context and constraint.** Tracking the data and AI job market means aggregating platforms that share neither formats, nor deduplication rules, nor conventions.
 
-### Local RAG - document chain (proof of concept)
+**What was built.** Daily collection across 14 platforms, dlt ingestion, 225 dbt models in a medallion architecture, BigQuery and DuckDB storage, a public dashboard, and an MCP server that exposes the data to agents.
 
-- **Purpose** : query a local document corpus
-- **Contribution** : Ollama, LlamaIndex, FAISS and SQLite chain ; the wider
-  project also plans cloud options
-- **Status** : prototype, not in production
-- **Technologies** : Ollama, LlamaIndex, FAISS, SQLite, Python
+**Two decisions.** Deduplication is treated as a quality problem, not a volume one: an offer counts once, even when published on several platforms. And the system is exposed to agents rather than imposing a proprietary schema on them: the same data, with an explicit access contract.
 
-### Agent benchmarks
+**What it produced.** A publicly accessible platform, also used as the internal analysis base.
 
-- **Purpose** : compare the delegation behaviour of LLM agents
-- **Contribution** : experimental protocols and empirical results
-- **Status** : experimental work
-- **Technologies** : Python, LLM APIs, test protocols
+**Scope.** The chain relies on GCP and external scoring APIs. End-to-end sovereignty is not there, and it says so here.
 
-### Obsidian knowledge base (obsidian-wiki)
+## Other work
 
-- **Purpose** : turn a document corpus into a searchable knowledge base
-- **Contribution** : note generation, hybrid text and vector search, embeddings on
-  a local GPU
-- **Status** : delivered
-- **Technologies** : Python, LLM API, hybrid search, Obsidian
-
-### Second Brain Workflow
-
-- **Purpose** : turn heterogeneous sources into structured notes
-- **Contribution** : multi-source pipeline (videos, articles) to Obsidian, LLM
-  summaries, Telegram interface, VPS deployment with state tracking
-- **Status** : delivered
-- **Technologies** : Python, LLM API, yt-dlp, Telegram Bot API, Obsidian
-
-### Car market analysis (Tesla)
-
-- **Purpose** : track prices and condition of used vehicles
-- **Contribution** : data acquisition, deduplication, CLI commands for tracking
-- **Status** : delivered
-- **Technologies** : Python, DuckDB, Pydantic, Typer
-
-## Paused or stopped projects
-
-### Cognitive Framework - S1/S2 experiment (paused)
-
-- **Purpose** : explore an agent architecture inspired by systems 1 and 2
-- **Contribution** : SQLite/FTS5 memory, MCP server, agent profiles
-- **Status** : paused for several months
-- **Technologies** : Python, SQLite, MCP, LLM
-
-### Deep Research - LangGraph agent (stopped)
-
-- **Purpose** : produce verified research reports
-- **Contribution** : LangGraph graph, human validation, checkpoints, budget control
-- **Status** : stopped
-- **Technologies** : LangGraph, LangChain, Python
+- **Immo Strasbourg**: real estate listing collection, fuzzy deduplication, dashboard and daily alert, containerised deployment. Restricted access, not a public demo.
+- **Web data collection - OTM Festival (2025)**: a measurement system built to answer three client questions: who are our visitors, where do they come from, and does traffic grow with campaigns. Self-hosted Matomo, GDPR consent, sales analysis.
+- **Agentic framework**: two-system architecture with meta-supervision, episodic memory, MCP server, 1,253 tests, one-command distribution.
+- **Document orchestration**: 43,000 files indexed and 37,000 cards, multiple providers, lexical and vector search, batch processing.
+- **End-to-end AI workflow**: collection, model summaries, human validation, notifications, server deployment.
+- **Car market collection**: acquisition and transformation, 237 tests, CLI, continuous integration.
+- **Local RAG**: local document chain with anti-hallucination guardrails.
