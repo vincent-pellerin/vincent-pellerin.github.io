@@ -36,7 +36,8 @@ demande encore à être exploré.
 
 - Structuration de la donnée marketing du groupe : YouTube Analytics et Meta
   Graph API vers BigQuery
-- Transformations dbt, orchestration via GitHub Actions
+- 313 modèles dbt en architecture en couches, quatre workflows CI, cinq versions
+  de pipeline livrées, en production chez le client
 
 ### Web analytics - OTM Festival (2025)
 

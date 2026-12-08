@@ -35,8 +35,9 @@ does not mean a service is still active today.
 
 - **Purpose** : structure the band's marketing data to steer its online presence
 - **Contribution** : YouTube Analytics and Meta Graph API ingestion to BigQuery,
-  dbt transformations, GitHub Actions orchestration
-- **Status** : delivered client work
+  313 dbt models in layered architecture, four CI workflows, five pipeline
+  versions delivered
+- **Status** : in production at the client, paid engagement
 - **Technologies** : Python, dlt, dbt, BigQuery, YouTube Analytics API, Meta Graph API
 
 ### Web analytics - OTM Festival (2025)

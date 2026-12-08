@@ -36,8 +36,9 @@ Une réalisation ne signifie pas qu'un service est encore actif aujourd'hui.
 - **Finalité** : structurer la donnée marketing du groupe pour piloter sa
   présence en ligne
 - **Contribution** : ingestion YouTube Analytics et Meta Graph API vers BigQuery,
-  transformations dbt, orchestration GitHub Actions
-- **État** : réalisation client livrée
+  313 modèles dbt en architecture en couches, quatre workflows CI, cinq versions
+  de pipeline livrées
+- **État** : en production chez le client, mission facturée
 - **Technologies** : Python, dlt, dbt, BigQuery, YouTube Analytics API, Meta Graph API
 
 ### Web analytics - OTM Festival (2025)

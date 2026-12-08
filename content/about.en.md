@@ -36,7 +36,8 @@ being explored.
 
 - Structuring the band's marketing data : YouTube Analytics and Meta Graph API to
   BigQuery
-- dbt transformations, orchestration via GitHub Actions
+- 313 dbt models in layered architecture, four CI workflows, five pipeline
+  versions delivered, in production at the client
 
 ### Web analytics - OTM Festival (2025)
 
