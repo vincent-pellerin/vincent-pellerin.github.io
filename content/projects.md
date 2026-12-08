@@ -8,39 +8,39 @@ lastmod = "2026-10-12"
 
 ## Ce que j'ai construit
 
-Chaque travail est decrit avec ses decisions techniques et son perimetre : ce que le
-systeme couvre, et ou il s'arrete. Les projets secondaires sont en fin de page.
+Chaque travail est décrit avec ses décisions techniques et son périmètre : ce que le
+système couvre, et où il s'arrête. Les projets secondaires sont en fin de page.
 
 ### Mission client - Les Bredelers (2025)
 
-**Contexte et contrainte.** Un groupe de musique professionnel suivait sa presence en ligne dans des tableurs alimentes a la main, avec des donnees dispersees entre YouTube et Meta. Le besoin n'etait pas un tableau de bord de plus : il fallait une source unique, rechargeable, dont les chiffres tiennent d'un mois sur l'autre.
+**Contexte et contrainte.** Un groupe de musique professionnel suivait sa présence en ligne dans des tableurs alimentés à la main, avec des données dispersées entre YouTube et Meta. Le besoin n'était pas un tableau de bord de plus : il fallait une source unique, rechargeable, dont les chiffres tiennent d'un mois sur l'autre.
 
-**Ce qui a ete construit.** Ingestion des API YouTube Analytics et Meta Graph avec dlt, chargement dans BigQuery, transformation en 313 modeles dbt organises en couches, quatre workflows CI, cinq versions de pipeline livrees au fil des demandes.
+**Ce qui a été construit.** Ingestion des API YouTube Analytics et Meta Graph avec dlt, chargement dans BigQuery, transformation en 313 modèles dbt organisés en couches, quatre workflows CI, cinq versions de pipeline livrées au fil des demandes.
 
-**Deux decisions assumees.** Les controles sont places avant l'ecriture, pas apres : un chargement qui ne passe pas ses tests ne remplace pas la partition precedente. Et le modele reste lisible par le client : une couche intermediaire nommee en langage metier plutot qu'en langage d'entrepot.
+**Deux décisions assumées.** Les contrôles sont placés avant l'écriture, pas après : un chargement qui ne passe pas ses tests ne remplace pas la partition précédente. Et le modèle reste lisible par le client : une couche intermédiaire nommée en langage métier plutôt qu'en langage d'entrepôt.
 
-**Ce que ca a produit.** Le client decide de sa programmation et de ses contenus a partir d'une source unique, sans recomposer ses chiffres a la main.
+**Ce que ça a produit.** Le client décide de sa programmation et de ses contenus à partir d'une source unique, sans recomposer ses chiffres à la main.
 
-**Perimetre.** Le systeme couvre la chaine marketing du groupe, de la collecte d'API a la restitution. Il s'arrete a la porte des systemes de gestion : pas d'ERP, pas de CRM, pas de donnee soumise a contrainte reglementaire.
+**Périmètre.** Le système couvre la chaîne marketing du groupe, de la collecte d'API à la restitution. Il s'arrête à la porte des systèmes de gestion : pas d'ERP, pas de CRM, pas de donnée soumise à contrainte réglementaire.
 
 ### Plateforme de veille emploi - jobs.vpdata.fr
 
-**Contexte et contrainte.** Suivre le marche de l'emploi data et IA suppose d'agreger des plateformes qui n'ont ni les memes formats, ni les memes doublons, ni les memes regles.
+**Contexte et contrainte.** Suivre le marché de l'emploi data et IA suppose d'agréger des plateformes qui n'ont ni les mêmes formats, ni les mêmes doublons, ni les mêmes règles.
 
-**Ce qui a ete construit.** Collecte quotidienne sur 14 plateformes, ingestion dlt, 225 modeles dbt en architecture medallion, stockage BigQuery et DuckDB, tableau de bord public, et un serveur MCP qui expose les donnees a des agents.
+**Ce qui a été construit.** Collecte quotidienne sur 14 plateformes, ingestion dlt, 225 modèles dbt en architecture medallion, stockage BigQuery et DuckDB, tableau de bord public, et un serveur MCP qui expose les données à des agents.
 
-**Deux decisions assumees.** Le dedoublonnage est traite comme un sujet de qualite, pas de volume : une offre compte une fois, meme publiee sur plusieurs plateformes. Et le systeme est expose aux agents plutot que de leur imposer un schema proprietaire : la meme donnee, avec un contrat d'acces explicite.
+**Deux décisions assumées.** Le dédoublonnage est traité comme un sujet de qualité, pas de volume : une offre compte une fois, même publiée sur plusieurs plateformes. Et le système est exposé aux agents plutôt que de leur imposer un schéma propriétaire : la même donnée, avec un contrat d'accès explicite.
 
-**Ce que ca a produit.** Une plateforme consultable publiquement, qui sert aussi de socle d'analyse interne.
+**Ce que ça a produit.** Une plateforme consultable publiquement, qui sert aussi de socle d'analyse interne.
 
-**Perimetre.** La chaine s'appuie sur GCP et sur des API externes de scoring. La souverainete de bout en bout n'est pas au rendez-vous, et c'est ecrit ici.
+**Périmètre.** La chaîne s'appuie sur GCP et sur des API externes de scoring. La souveraineté de bout en bout n'est pas au rendez-vous, et c'est écrit ici.
 
-## Autres realisations
+## Autres réalisations
 
-- **Immo Strasbourg** : collecte d'annonces immobilieres, deduplication floue, tableau de bord et alerte quotidienne, deploiement conteneurise. Acces restreint, ce n'est pas une demonstration publique.
-- **Collecte de donnees web - OTM Festival (2025)** : mise en place d'un systeme de mesure qui repond a trois questions du client : qui sont nos visiteurs, d'ou viennent-ils, et le trafic augmente-t-il avec les campagnes. Matomo heberge sur le VPS, consentement RGPD, analyse des ventes.
-- **Framework agentique** : architecture a deux systemes et meta-supervision, memoire episodique, serveur MCP, 1 253 tests, distribution en une commande.
-- **Orchestration documentaire** : 43 000 fichiers indexes et 37 000 fiches, fournisseurs multiples, recherche lexicale et vectorielle, traitement par lots.
-- **Workflow IA de bout en bout** : collecte, resume par modele, validation humaine, notifications, deploiement sur serveur.
-- **Collecte automobile** : acquisition et transformation, 237 tests, interface en ligne de commande, integration continue.
-- **RAG local** : chaine documentaire locale avec garde-fous anti-hallucination.
+- **Immo Strasbourg** : collecte d'annonces immobilières, déduplication floue, tableau de bord et alerte quotidienne, déploiement conteneurisé. Accès restreint, ce n'est pas une démonstration publique.
+- **Collecte de données web - OTM Festival (2025)** : mise en place d'un système de mesure qui répond à trois questions du client : qui sont nos visiteurs, d'où viennent-ils, et le trafic augmente-t-il avec les campagnes. Matomo hébergé sur le VPS, consentement RGPD, analyse des ventes.
+- **Framework agentique** : architecture à deux systèmes et méta-supervision, mémoire épisodique, serveur MCP, 1 253 tests, distribution en une commande.
+- **Orchestration documentaire** : 43 000 fichiers indexés et 37 000 fiches, fournisseurs multiples, recherche lexicale et vectorielle, traitement par lots.
+- **Workflow IA de bout en bout** : collecte, résumé par modèle, validation humaine, notifications, déploiement sur serveur.
+- **Collecte automobile** : acquisition et transformation, 237 tests, interface en ligne de commande, intégration continue.
+- **RAG local** : chaîne documentaire locale avec garde-fous anti-hallucination.
