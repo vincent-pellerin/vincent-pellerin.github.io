@@ -156,12 +156,6 @@ connectsrc = [
    "https://region1.analytics.google.com",
 ]
 
-[taxonomies]
-category = "categories"
-series = "series"
-tag = "tags"
-author = "authors"
-
 [[params.social]]
 name = "Github"
 icon = "fa-brands fa-github fa-2x"
