@@ -1,6 +1,7 @@
 baseURL = "https://portfolio.vpdata.fr/"
 title = "Vincent Pellerin - AI Data Engineer"
 theme = "hugo-coder"
+disableKinds = ["taxonomy", "term"]
 languageCode = "fr"
 defaultContentLanguage = "fr"
 enableEmoji = true
